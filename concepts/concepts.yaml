@@ -205,6 +205,30 @@
   requires: [p-groups, class-equation, group-actions, cauchy-theorem]
   msc: "20D20"
 
+- id: free-groups
+  title: Free groups
+  description: Groups free on a set via the universal property that every map from the set extends uniquely to a homomorphism; reduced words and rank.
+  requires: [group-homomorphisms]
+  msc: "20E05"
+
+- id: groupoids
+  title: Groupoids
+  description: Several-object generalisation of a group in which arrows compose only when endpoints match; vertex groups, action groupoids and free groupoids on graphs.
+  requires: [groups, group-actions]
+  msc: "20L05"
+
+- id: spanning-trees
+  title: Trees and spanning trees
+  description: Graphs with a unique reduced path between any two vertices; existence of a spanning tree in a connected graph and the n-1 edge count.
+  requires: [sets]
+  msc: "05C05"
+
+- id: nielsen-schreier
+  title: Nielsen-Schreier theorem
+  description: Every subgroup of a free group is free, with explicit Schreier generators and the index formula rk H = 1 + n(rk F - 1).
+  requires: [free-groups, cosets, index]
+  msc: "20E07"
+
 # --- Analysis ---
 
 - id: sequences
