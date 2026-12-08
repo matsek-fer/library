@@ -76,7 +76,8 @@ const TREES = [
   ["prf-burnside", "proof", { proves: "thm-burnside", teaches: ["groups"], depends: ["thm-burnside"], digested_from: PROBA }, "Dokaz."],
   ["prf-orphan", "proof", { proves: "thm-other", teaches: ["groups"], depends: ["thm-other"], digested_from: PROBA }, "Dokaz tuđeg teorema."],
   ["thm-other", "theorem", { teaches: ["groups"], depends: [], digested_from: DRUGA }, "Drugi teorem."],
-  ["def-coset", "definition", { teaches: ["groups"], depends: [], digested_from: TRECA }, "Koset."],
+  ["def-coset", "definition", { teaches: ["groups"], depends: [], digested_from: TRECA },
+    "Koset je skup $gH$.\n\n> [!proof]- Zašto je dobro definiran\n> Jer $H$ sadrži $e$.\n\nKraj."],
   ["thm-lagrange", "theorem", { teaches: ["groups"], depends: ["def-coset", "def-group"], digested_from: TRECA }, "Lagrange."],
 ];
 
@@ -88,14 +89,45 @@ function writeTree(id, taxon, extra, body) {
   fs.writeFileSync(path.join(lib, "forest", "trees", `${id}.md`), `---\n${yaml.dump(fm)}---\n\n${body}\n`);
 }
 
-function writeBlog(slug, id) {
+// A fold: Obsidian's foldable-callout syntax, every line quoted (spec:
+// bundles.md, "Folds"). The fixture covers closed and open, Markdown and
+// math in the title and body, a list, a fold nested in a fold, and the
+// neighbours that must stay what they were: a plain blockquote, a callout
+// without a fold sign, and the paragraph after an unquoted line.
+const FOLDS = [
+  "## Teorem",
+  "",
+  "Tvrdnja.",
+  "",
+  "> [!proof]- Dokaz *skica* za $a_1$",
+  "> Prvi odlomak s $x_1 + x_2$.",
+  ">",
+  "> $$\\sum_{i} a_i = 1$$",
+  ">",
+  "> 1. korak",
+  "> 2. korak",
+  ">",
+  "> > [!hint]+ Uputa",
+  "> > Unutarnji tekst.",
+  "Nakon dokaza.",
+  "",
+  "> [!remark]+",
+  "> Otvoreno.",
+  "",
+  "> Običan citat.",
+  "",
+  "> [!TIP] Savjet bez znaka.",
+  "",
+].join("\n");
+
+function writeBlog(slug, id, body = "Tekst.\n") {
   const dir = path.join(lib, "blogs", slug);
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, "manifest.json"), JSON.stringify({
     schema_version: "1.0", type: "blog", id, title: `Blog ${slug}`, language: "hr", author: "Test",
     license: "CC-BY-4.0", provenance: "human", created: "2026-10-05", teaches: ["groups"], requires: [],
   }));
-  fs.writeFileSync(path.join(dir, "blog.md"), `---\nschema_version: "1.0"\n---\n\n# Blog ${slug}\n\nTekst.\n`);
+  fs.writeFileSync(path.join(dir, "blog.md"), `---\nschema_version: "1.0"\n---\n\n# Blog ${slug}\n\n${body}`);
   fs.writeFileSync(path.join(dir, "annotation.md"), "An annotation.\n");
 }
 
@@ -146,7 +178,7 @@ before(() => {
   for (const [id, taxon, extra, body] of TREES) writeTree(id, taxon, extra, body);
   writeBlog("proba", PROBA);
   writeBlog("druga", DRUGA);
-  writeBlog("treca", TRECA);
+  writeBlog("treca", TRECA, FOLDS);
   execFileSync(process.execPath, [path.join(lib, "scripts", "build.mjs")], {
     cwd: lib, env: { ...process.env, SKIP_EMBED: "1" }, stdio: "pipe",
   });
@@ -265,4 +297,30 @@ test("llms-full.txt prints the structure keys unclosed, and graph.html is the ve
   assert.match(section("mor-ogrlice"), /\nvalues: \{mor-action-group: /);
   assert.doesNotMatch(section("def-group"), /\n(kind|about|fields):/);
   assert.equal(read("forest/graph.html"), fs.readFileSync(path.join(lib, "forest", "views", "forest.html"), "utf8"));
+});
+
+test("a quoted block marked [!kind]- or [!kind]+ renders as a fold, and nothing else does", () => {
+  const html = read("blogs/treca/index.html");
+  const fold = html.slice(html.indexOf('<details class="fold fold-proof">'), html.indexOf("<p>Nakon dokaza.</p>"));
+  // Closed by default, title parsed inline with its math left for KaTeX.
+  assert.match(fold, /^<details class="fold fold-proof"><summary>Dokaz <em>skica<\/em> za \$a_1\$<\/summary>\n<p>Prvi odlomak s \$x_1 \+ x_2\$\.<\/p>/);
+  // The body is ordinary Markdown: display math, a list, and a fold inside it.
+  assert.match(fold, /<p>\$\$\\sum_\{i\} a_i = 1\$\$<\/p>/);
+  assert.match(fold, /<ol>\s*<li>korak<\/li>\s*<li>korak<\/li>\s*<\/ol>/);
+  assert.match(fold, /<details class="fold fold-hint" open><summary>Uputa<\/summary>\n<p>Unutarnji tekst\.<\/p>\n<\/details>\n<\/details>\n$/);
+  // The first unquoted line ends the fold: no lazy continuation.
+  assert.match(html, /<\/details>\n<p>Nakon dokaza\.<\/p>/);
+  // No title: the kind, capitalised. "+" opens it.
+  assert.match(html, /<details class="fold fold-remark" open><summary>Remark<\/summary>\n<p>Otvoreno\.<\/p>\n<\/details>/);
+  // A plain quote and a callout without a fold sign stay blockquotes.
+  assert.match(html, /<blockquote>\s*<p>Običan citat\.<\/p>\s*<\/blockquote>/);
+  assert.match(html, /<blockquote>\s*<p>\[!TIP\] Savjet bez znaka\.<\/p>\s*<\/blockquote>/);
+  assert.equal((html.match(/<details class="fold/g) || []).length, 3);
+});
+
+test("a tree folds too, and its search snippet reads the fold's text without the marker", () => {
+  assert.match(read("forest/def-coset/index.html"), /<details class="fold fold-proof"><summary>Zašto je dobro definiran<\/summary>\n<p>Jer \$H\$ sadrži \$e\$\.<\/p>\n<\/details>/);
+  const data = JSON.parse(/<script id="forest-data" type="application\/json">([\s\S]*?)<\/script>/.exec(read("forest/index.html"))[1]);
+  const coset = data.find((d) => d.id === "def-coset");
+  assert.equal(coset.snippet, "Koset je skup . Jer sadrži . Kraj.");
 });
