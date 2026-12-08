@@ -205,6 +205,30 @@
   requires: [p-groups, class-equation, group-actions, cauchy-theorem]
   msc: "20D20"
 
+- id: free-groups
+  title: Free groups
+  description: Reduced words on a set of generators; the universal property that a homomorphism out of F(X) is a free choice of the images of X; rank.
+  requires: [group-homomorphisms]
+  msc: "20E05"
+
+- id: group-presentations
+  title: Group presentations
+  description: Generators and relations as a quotient of a free group; von Dyck's theorem; identifying a presented group by a surjection onto a known group and a bound from the relations.
+  requires: [free-groups, first-isomorphism-theorem]
+  msc: "20F05"
+
+- id: free-products
+  title: Free products
+  description: The free product A * B; normal forms, its universal property as the coproduct of groups, abelianization, center and torsion.
+  requires: [free-groups]
+  msc: "20E06"
+
+- id: ping-pong-lemma
+  title: Ping-pong lemma
+  description: Showing that transformations generate a free group or a free product by finding sets they throw into one another; free subgroups of SL2(Z) and the modular group as Z/2 * Z/3.
+  requires: [free-products, group-actions]
+  msc: "20E05"
+
 # --- Analysis ---
 
 - id: sequences
@@ -329,6 +353,73 @@
   description: Orthogonal diagonalizability of symmetric (self-adjoint) operators on real inner product spaces.
   requires: [diagonalization, inner-product-spaces]
   msc: "15A18"
+
+# --- Fields and algebraic number theory ---
+
+- id: rings-ideals
+  title: Rings and ideals
+  description: Commutative rings, ideals and quotient rings; prime and maximal ideals, the Chinese remainder theorem, polynomial rings over a field.
+  requires: [group-homomorphisms, modular-arithmetic]
+  msc: "13A15"
+
+- id: field-extensions
+  title: Field extensions
+  description: Degree, algebraic elements and minimal polynomials, splitting fields, embeddings and the primitive element theorem.
+  requires: [rings-ideals, vector-spaces]
+  msc: "12F05"
+
+- id: finite-fields
+  title: Finite fields
+  description: Fields with q elements; the power map y -> y^q and the cyclic Galois group of an extension of finite fields.
+  requires: [field-extensions, cyclic-groups]
+  msc: "12E20"
+
+- id: galois-theory
+  title: Galois theory
+  description: Galois extensions and their groups; the correspondence between subgroups and intermediate fields; the Galois group of a polynomial acting on its roots.
+  requires: [field-extensions, group-actions, normal-subgroups]
+  msc: "12F10"
+
+- id: algebraic-integers
+  title: Algebraic integers
+  description: Roots of monic integer polynomials; the ring of integers of a number field, integral bases, trace, norm and discriminant.
+  requires: [field-extensions]
+  msc: "11R04"
+
+- id: ideal-factorization
+  title: Unique factorization of ideals
+  description: Rings of integers as Dedekind domains, where every nonzero ideal is a unique product of prime ideals; ideal norm, residue fields and the class group.
+  requires: [algebraic-integers]
+  msc: "13F05"
+
+- id: prime-splitting
+  title: Splitting of primes
+  description: How a prime ideal factors in an extension of number fields; ramification index, residue degree, the identity sum e_i f_i = n, Dedekind-Kummer and the discriminant criterion for ramification.
+  requires: [ideal-factorization, finite-fields]
+
+- id: frobenius-element
+  title: Frobenius elements
+  description: Decomposition and inertia groups of a prime in a Galois extension of number fields; the Frobenius element, its conjugacy class and the Artin symbol; how it reads off the factorization of a polynomial modulo p.
+  requires: [prime-splitting, galois-theory, conjugation]
+  msc: "11R32"
+
+- id: dedekind-zeta-l-functions
+  title: Dedekind zeta and Hecke L-functions
+  description: The zeta function of a number field, its Euler product and simple pole at s = 1; ray class groups, their characters and Hecke L-functions; natural and Dirichlet density of a set of primes.
+  requires: [ideal-factorization, series-convergence]
+  msc: "11R42"
+
+- id: artin-reciprocity
+  title: Artin reciprocity
+  description: In an abelian extension the Frobenius of a prime depends only on its class in a ray class group; the Artin map and the factorization of the zeta function into L-functions.
+  requires: [frobenius-element, dedekind-zeta-l-functions]
+  msc: "11R37"
+
+- id: chebotarev-density-theorem
+  title: Chebotarev density theorem
+  description: Frobenius classes are equidistributed; the primes with Frobenius class C have density |C|/|G|, with Dirichlet's theorem and Frobenius's theorem on factorization patterns as corollaries.
+  requires: [artin-reciprocity]
+  msc: "11R45"
 
 # --- Probability ---
 

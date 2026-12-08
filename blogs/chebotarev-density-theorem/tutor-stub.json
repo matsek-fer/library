@@ -1,0 +1,9 @@
+{
+  "schema_version": "1.0",
+  "name": "chebotarev-density-theorem",
+  "topic": "Chebotarev's density theorem: Frobenius elements in Galois extensions of number fields, densities of sets of primes, and the proof through L-functions and Artin reciprocity",
+  "background": "Read the English lecture notes 'Chebotarev's density theorem': has seen algebraic integers and the ring of integers, unique factorization of ideals in a Dedekind domain, ramification index and residue degree with Dedekind-Kummer, decomposition and inertia groups, the Frobenius element and its conjugacy class, natural and Dirichlet density, the statement of Chebotarev with its corollaries (Dirichlet's theorem, split primes, Frobenius's theorem on factorization patterns), the Dedekind zeta function and Hecke L-functions near s = 1, Artin reciprocity as a quoted theorem, and the proof (abelian case by character orthogonality, general case by reduction to a cyclic subextension). All proofs were sketches and the running example was x^3 - 2 with group S_3. Assumes Galois theory, finite fields, rings and ideals, and convergence of series. Has not proved Artin reciprocity or Hecke's continuation, has not done exercises on any of this, and has not seen the natural-density version, Artin L-functions or effective bounds.",
+  "phase": "setup",
+  "created_at": "2026-12-08 12:00 UTC",
+  "x_stub": true
+}
