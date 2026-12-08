@@ -1,0 +1,9 @@
+{
+  "schema_version": "1.0",
+  "name": "free-groups-twenty-problems",
+  "topic": "Free groups, group presentations and free products: universal properties, normal forms, identifying presented groups, and ping-pong arguments up to PSL_2(Z) = Z/2 * Z/3",
+  "background": "Worked from the English problem sheet 'Twenty problems on free groups, presentations and free products': twenty problems with folded hints, on reduced words and the universal property of F(X), rank, presentations identified by a surjection onto a known group plus a bound from the relations (groups of order 20, Q_8, the infinite dihedral group, A_4, and <a,b | a^2 = b^3>), free products via normal forms and their universal property, abelianization, torsion in free products, and ping-pong (free subgroup of SL_2(Z), commutator subgroup of Z/2 * Z/3, PSL_2(Z) = Z/2 * Z/3). Assumes groups, homomorphisms, quotients and the first isomorphism theorem, and takes the reduced-word and normal-form theorems and von Dyck's theorem as given (Hungerford I.9). Only problems 18-20 came with solution sketches, so which of problems 1-17 the learner actually solved is unknown: probe before assuming. Has not seen the Nielsen-Schreier theorem, Tietze transformations by name, amalgamated products or the word problem.",
+  "phase": "setup",
+  "created_at": "2026-12-08 12:00 UTC",
+  "x_stub": true
+}

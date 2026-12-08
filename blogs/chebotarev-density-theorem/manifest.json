@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "type": "blog",
+  "id": "blog/chebotarev-density-theorem",
+  "title": "Chebotarev's density theorem",
+  "language": "en",
+  "author": "Relja Šegvić <rsegvic>",
+  "license": "CC-BY-4.0",
+  "provenance": "ai-assisted",
+  "created": "2026-12-08",
+  "teaches": [
+    "algebraic-integers",
+    "ideal-factorization",
+    "prime-splitting",
+    "frobenius-element",
+    "dedekind-zeta-l-functions",
+    "chebotarev-density-theorem"
+  ],
+  "requires": [
+    "galois-theory",
+    "finite-fields",
+    "rings-ideals",
+    "orbit-stabilizer-theorem",
+    "series-convergence"
+  ],
+  "difficulty": 5
+}
