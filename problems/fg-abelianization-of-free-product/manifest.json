@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "type": "problem",
+  "id": "problem/fg-abelianization-of-free-product",
+  "title": "Abelianizing a free product",
+  "language": "en",
+  "author": "Relja Šegvić <rsegvic>",
+  "license": "CC-BY-4.0",
+  "provenance": "ai-assisted",
+  "created": "2026-12-09",
+  "teaches": [
+    "free-products"
+  ],
+  "requires": [
+    "quotient-groups",
+    "normal-subgroups",
+    "first-isomorphism-theorem",
+    "cyclic-groups"
+  ],
+  "difficulty": 4
+}

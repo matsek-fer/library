@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "type": "problem",
+  "id": "problem/fg-group-of-order-20",
+  "title": "A presentation of a group of order 20",
+  "language": "en",
+  "author": "Relja Šegvić <rsegvic>",
+  "license": "CC-BY-4.0",
+  "provenance": "ai-assisted",
+  "created": "2026-12-09",
+  "teaches": [
+    "group-presentations"
+  ],
+  "requires": [
+    "permutation-groups",
+    "modular-arithmetic"
+  ],
+  "difficulty": 3
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "type": "problem",
+  "id": "problem/fg-ping-pong-matrices",
+  "title": "A free group of matrices",
+  "language": "en",
+  "author": "Relja Šegvić <rsegvic>",
+  "license": "CC-BY-4.0",
+  "provenance": "ai-assisted",
+  "created": "2026-12-09",
+  "teaches": [
+    "ping-pong-lemma",
+    "free-groups"
+  ],
+  "requires": [
+    "group-actions"
+  ],
+  "difficulty": 4
+}

@@ -68,6 +68,42 @@ marked.use({
   },
 });
 
+// Folds (spec: bundles.md, "Folds"): a blockquote whose first line is
+// `[!kind]-` or `[!kind]+` plus a title renders as <details>, closed or open.
+// The syntax is Obsidian's foldable callout, so a vault shows the same fold
+// and any other Markdown renderer still shows a readable blockquote. Every
+// line of a fold starts with `>`: without lazy continuation the block ends
+// exactly where the author stopped quoting, and the editor's block splitter,
+// which uses this same tokenizer, gets the fold as one block.
+// Mirrored in plugins/editor-plugin/skills/edit/assets/editor.html.
+const FOLD = /^> ?\[!([a-z][a-z0-9-]*)\]([+-])[ \t]*([^\n]*)(?:\n|$)((?:>[^\n]*(?:\n|$))*)/;
+marked.use({
+  extensions: [{
+    name: "fold",
+    level: "block",
+    start(src) {
+      const m = /^> ?\[![a-z][a-z0-9-]*\][+-]/m.exec(src);
+      return m ? m.index : undefined;
+    },
+    tokenizer(src) {
+      const m = FOLD.exec(src);
+      if (!m) return undefined;
+      const [raw, kind, sign, title, quoted] = m;
+      const body = quoted.replace(/^> ?/gm, "");
+      return {
+        type: "fold", raw, kind, open: sign === "+",
+        titleTokens: this.lexer.inlineTokens(title.trim() || kind[0].toUpperCase() + kind.slice(1)),
+        tokens: this.lexer.blockTokens(body, []),
+      };
+    },
+    renderer(token) {
+      return `<details class="fold fold-${token.kind}"${token.open ? " open" : ""}>`
+        + `<summary>${this.parser.parseInline(token.titleTokens)}</summary>\n`
+        + `${this.parser.parse(token.tokens)}</details>\n`;
+    },
+  }],
+});
+
 // Math must survive marked untouched (underscores in $a_1$ would otherwise
 // become <em>), so segments are swapped for placeholders before parsing and
 // restored — HTML-escaped, delimiters intact — for KaTeX's client-side
@@ -148,6 +184,10 @@ ol.results .snippet { margin:.25rem 0 0; font-size:.85rem; color:var(--muted); }
 details.solution { margin-top:2rem; border:1px solid var(--line); border-radius:.5rem;
   padding:.6rem 1rem; background:var(--card); }
 details.solution summary { cursor:pointer; font-weight:bold; }
+details.fold { margin:.8rem 0 1.2rem; border-left:3px solid var(--line); padding:.1rem 0 .1rem 1rem; }
+details.fold > summary { cursor:pointer; color:var(--accent); font-weight:bold; }
+details.fold[open] > summary { margin-bottom:.4rem; }
+details.fold > :last-child { margin-bottom:.3rem; }
 .checkpoint { margin:2rem 0; border-left:3px solid var(--accent); padding:.2rem 1rem;
   background:var(--card); }
 .checkpoint ol { margin:.4rem 0; }
@@ -330,6 +370,8 @@ function plainText(md) {
     .replace(/```[\s\S]*?```/g, " ")
     .replace(/`[^`\n]*`/g, " ")
     .replace(/^#{1,6}\s+.*$/gm, " ")
+    // A fold's marker line is its label ("[!proof]- Dokaz"), not prose.
+    .replace(/^> ?\[![a-z][a-z0-9-]*\][+-].*$/gm, " ")
     .replace(/\$\$[\s\S]*?\$\$/g, " ")
     // Inline math in these trees wraps a line often enough ($f(p) \le q
     // \iff p \le\ng(q)$ is real, and KaTeX renders it) — but never a blank

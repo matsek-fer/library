@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "type": "problem",
+  "id": "problem/fg-infinite-rank-subgroup",
+  "title": "A free subgroup of infinite rank inside rank two",
+  "language": "en",
+  "author": "Relja Šegvić <rsegvic>",
+  "license": "CC-BY-4.0",
+  "provenance": "ai-assisted",
+  "created": "2026-12-09",
+  "teaches": [
+    "free-groups"
+  ],
+  "requires": [
+    "subgroups",
+    "conjugation"
+  ],
+  "difficulty": 3
+}

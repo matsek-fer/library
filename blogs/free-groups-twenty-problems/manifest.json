@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "type": "blog",
+  "id": "blog/free-groups-twenty-problems",
+  "title": "Twenty problems on free groups, presentations and free products",
+  "language": "en",
+  "author": "Relja Šegvić <rsegvic>",
+  "license": "CC-BY-4.0",
+  "provenance": "ai-assisted",
+  "created": "2026-12-08",
+  "teaches": [
+    "free-groups",
+    "group-presentations",
+    "free-products",
+    "ping-pong-lemma"
+  ],
+  "requires": [
+    "first-isomorphism-theorem",
+    "permutation-groups",
+    "group-actions"
+  ],
+  "difficulty": 4
+}
