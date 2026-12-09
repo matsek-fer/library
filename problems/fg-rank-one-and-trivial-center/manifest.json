@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "type": "problem",
+  "id": "problem/fg-rank-one-and-trivial-center",
+  "title": "Rank one against rank two",
+  "language": "en",
+  "author": "Relja Šegvić <rsegvic>",
+  "license": "CC-BY-4.0",
+  "provenance": "ai-assisted",
+  "created": "2026-12-09",
+  "teaches": [
+    "free-groups"
+  ],
+  "requires": [
+    "groups",
+    "cyclic-groups"
+  ],
+  "difficulty": 2
+}

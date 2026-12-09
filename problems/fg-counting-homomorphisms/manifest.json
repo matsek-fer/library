@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "type": "problem",
+  "id": "problem/fg-counting-homomorphisms",
+  "title": "Counting homomorphisms out of a free group",
+  "language": "en",
+  "author": "Relja Šegvić <rsegvic>",
+  "license": "CC-BY-4.0",
+  "provenance": "ai-assisted",
+  "created": "2026-12-09",
+  "teaches": [
+    "free-groups"
+  ],
+  "requires": [
+    "group-homomorphisms",
+    "permutation-groups",
+    "index",
+    "first-isomorphism-theorem"
+  ],
+  "difficulty": 2
+}

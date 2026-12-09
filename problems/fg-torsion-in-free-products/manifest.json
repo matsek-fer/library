@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "type": "problem",
+  "id": "problem/fg-torsion-in-free-products",
+  "title": "Where the torsion lives in a free product",
+  "language": "en",
+  "author": "Relja Šegvić <rsegvic>",
+  "license": "CC-BY-4.0",
+  "provenance": "ai-assisted",
+  "created": "2026-12-09",
+  "teaches": [
+    "free-products"
+  ],
+  "requires": [
+    "conjugation",
+    "free-groups"
+  ],
+  "difficulty": 4
+}

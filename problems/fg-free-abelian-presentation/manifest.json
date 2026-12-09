@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "type": "problem",
+  "id": "problem/fg-free-abelian-presentation",
+  "title": "The free abelian group of rank two as a presentation",
+  "language": "en",
+  "author": "Relja Šegvić <rsegvic>",
+  "license": "CC-BY-4.0",
+  "provenance": "ai-assisted",
+  "created": "2026-12-09",
+  "teaches": [
+    "group-presentations"
+  ],
+  "requires": [
+    "quotient-groups",
+    "group-homomorphisms"
+  ],
+  "difficulty": 2
+}

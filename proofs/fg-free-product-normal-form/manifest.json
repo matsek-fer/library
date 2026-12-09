@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "type": "proof",
+  "id": "proof/fg-free-product-normal-form",
+  "title": "The free product and its normal form",
+  "language": "en",
+  "author": "Relja Šegvić <rsegvic>",
+  "license": "CC-BY-4.0",
+  "provenance": "ai-assisted",
+  "created": "2026-12-09",
+  "teaches": [
+    "free-products"
+  ],
+  "requires": [
+    "group-homomorphisms",
+    "permutation-groups"
+  ],
+  "difficulty": 4
+}
